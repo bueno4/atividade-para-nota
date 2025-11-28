@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade: Mudança de Cor</title>
+
+    <style>
+        /* 7. Estilo básico para o corpo (body) da página. */
+        body {
+            /* 8. Define a fonte padrão para toda a página. */
+            font-family: Arial, sans-serif;
+            /* 9. Adiciona um preenchimento (margem interna) para o conteúdo não grudar nas bordas. */
+            padding: 30px;
+            /* 10. Centraliza o conteúdo principal horizontalmente na página. */
+            margin: 0 auto;
+            /* 11. Define a largura máxima do conteúdo para melhor leitura. */
+            max-width: 600px;
+            /* 12. Transição suave na cor de fundo. Torna a mudança de cor mais agradável. */
+            transition: background-color 0.5s ease;
+            /* 13. Cor de fundo inicial (branco). */
+            background-color: #ffffff;
+        }
+
+        /* 14. Estilo para o título principal (h1). */
+        h1 {
+            /* 15. Cor do texto do título. */
+            color: #333;
+            /* 16. Alinhamento centralizado do título. */
+            text-align: center;
+            /* 17. Espaço abaixo do título. */
+            margin-bottom: 30px;
+        }
+
+        /* 18. Estilo para os elementos de formulário (rótulo e campo de texto). */
+        label, input {
+            /* 19. Define o 'label' e o 'input' como elementos de bloco para quebras de linha. */
+            display: block;
+            /* 20. Garante que o rótulo ocupe a largura total. */
+            width: 100%;
+            /* 21. Adiciona espaço abaixo de cada elemento. */
+            margin-bottom: 10px;
+        }
+
+        /* 22. Estilo específico para campos de entrada de texto (input). */
+        input[type="text"] {
+            /* 23. Define a largura total para o campo. */
+            width: 100%;
+            /* 24. Adiciona preenchimento interno. */
+            padding: 10px;
+            /* 25. Borda sólida e fina. */
+            border: 1px solid #ccc;
+            /* 26. Cantos arredondados. */
+            border-radius: 5px;
+            /* 27. Garante que padding e border estejam inclusos na largura total (box-sizing). */
+            box-sizing: border-box;
+        }
+
+        /* 28. Estilo para o container dos botões. */
+        #botoes-container {
+            /* 29. Adiciona espaço acima dos botões. */
+            margin-top: 20px;
+            /* 30. Usa flexbox para organizar os botões em uma linha. */
+            display: flex;
+            /* 31. Distribui o espaço uniformemente entre os botões. */
+            justify-content: space-between;
+            /* 32. Permite que os botões quebrem para a próxima linha em telas pequenas. */
+            flex-wrap: wrap;
+            /* 33. Espaço extra abaixo do container. */
+            margin-bottom: 20px;
+        }
+
+        /* 34. Estilo para todos os botões da página. */
+        .botao-cor {
+            /* 35. Preenchimento interno do botão. */
+            padding: 10px 15px;
+            /* 36. Remove a borda padrão. */
+            border: none;
+            /* 37. Cantos bem arredondados. */
+            border-radius: 8px;
+            /* 38. Cor do texto (escuro para contraste com o fundo claro). */
+            color: #333;
+            /* 39. Estilo do cursor ao passar o mouse (indicando que é clicável). */
+            cursor: pointer;
+            /* 40. Transição suave para o efeito 'hover'. */
+            transition: all 0.2s ease;
+            /* 41. Define a largura para que os botões se ajustem em telas pequenas.
+               4 botões, cada um com 25% da largura, subtraindo o espaço entre eles. */
+            width: calc(25% - 10px);
+            /* 42. Adiciona uma sombra suave para dar profundidade. */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 43. Estilo ao passar o mouse (hover) sobre os botões. */
+        .botao-cor:hover {
+            /* 44. Aumenta sutilmente a sombra. */
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+            /* 45. Move o botão 2 pixels para cima (efeito de "levantar"). */
+            transform: translateY(-2px);
+        }
+
+        /* 46. Estilo específico para telas menores (responsividade). */
+        @media (max-width: 480px) {
+            /* 47. Em telas pequenas, os botões ocupam metade da largura (2 por linha). */
+            .botao-cor {
+                width: calc(50% - 10px);
+                margin-bottom: 10px; /* Adiciona margem inferior para separar as linhas de botões. */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Alterar Cor do Plano de Fundo</h1>
+
+    <form>
+        <label for="nome">Digite seu nome:</label>
+        <input type="text" id="nome" maxlength="30" required placeholder="Ex: Maria Silva">
+
+        <label for="data">Digite a data (DD/MM/AA):</label>
+        <input type="text" id="data" maxlength="8" required placeholder="Ex: 01/01/24">
+    </form>
+
+    <div id="botoes-container">
+        <button class="botao-cor" onclick="mudarCor('#B3E5FC')" style="background-color: #B3E5FC;">
+            Azul Claro
+        </button>
+
+        <button class="botao-cor" onclick="mudarCor('#C8E6C9')" style="background-color: #C8E6C9;">
+            Verde Claro
+        </button>
+
+        <button class="botao-cor" onclick="mudarCor('#FFF9C4')" style="background-color: #FFF9C4;">
+            Amarelo Claro
+        </button>
+
+        <button class="botao-cor" onclick="mudarCor('#E1BEE7')" style="background-color: #E1BEE7;">
+            Roxo Claro
+        </button>
+    </div>
+
+    <p id="mensagem" style="text-align: center; color: #555; font-style: italic;">
+        Clique em um botão para mudar a cor!
+    </p>
+
+    <script>
+        // 62. Define a função JavaScript que será chamada quando um botão for clicado.
+        // 'novaCor' é o parâmetro que recebe o código HEX da cor (ex: #B3E5FC).
+        function mudarCor(novaCor) {
+            // 63. Seleciona o elemento 'body' (o corpo da página) no documento.
+            const corpo = document.body;
+
+            // 64. Acessa a propriedade 'style' do elemento 'body'.
+            // 65. Altera a cor de fundo ('backgroundColor') para o valor passado na função ('novaCor').
+            corpo.style.backgroundColor = novaCor;
+
+            // 66. Atualiza a mensagem para o usuário.
+            const mensagemElemento = document.getElementById('mensagem');
+            // 67. Define o novo texto da mensagem, mostrando qual cor foi selecionada.
+            mensagemElemento.textContent = `Plano de fundo alterado para ${novaCor}!`;
+
+            // 68. Opcional: Loga a ação no console do navegador para fins de depuração.
+            console.log("Cor alterada para: " + novaCor);
+        }
+    </script>
+</body>
+</html>
